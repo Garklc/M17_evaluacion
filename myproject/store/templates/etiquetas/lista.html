@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block title %}Lista de Etiquetas{% endblock %}
+
+{% block content %}
+    <h1>Lista de Etiquetas</h1>
+    <a href="{% url 'etiqueta_create' %}" class="btn btn-success">Crear Nueva Etiqueta</a>
+    <table>
+        <thead>
+            <tr>
+                <th>Nombre</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for etiqueta in etiquetas %}
+            <tr>
+                <td>{{ etiqueta.nombre }}</td>
+                <td>
+                    <a href="{% url 'etiqueta_edit' etiqueta.pk %}" class="btn">Editar</a>
+                    <!-- No hay vista de eliminación directa para etiquetas, se gestiona desde el admin o se podría añadir una vista específica si fuera necesario -->
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="2">No hay etiquetas disponibles.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}
+

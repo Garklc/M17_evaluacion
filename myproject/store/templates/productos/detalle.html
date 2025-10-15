@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block title %}Detalle del Producto{% endblock %}
+
+{% block content %}
+    <h1>Detalle del Producto: {{ producto.nombre }}</h1>
+    <p><strong>Descripción:</strong> {{ producto.descripcion|default:"N/A" }}</p>
+    <p><strong>Precio:</strong> {{ producto.precio }}</p>
+    <p><strong>Categoría:</strong> {{ producto.categoria.nombre|default:"N/A" }}</p>
+    <p><strong>Etiquetas:</strong>
+        {% if producto.etiquetas.all %}
+            {% for etiqueta in producto.etiquetas.all %}
+                {{ etiqueta.nombre }}{% if not forloop.last %}, {% endif %}
+            {% endfor %}
+        {% else %}
+            N/A
+        {% endif %}
+    </p>
+    <p><strong>Fecha de Creación:</strong> {{ producto.fecha_creacion }}</p>
+    <p><strong>Última Actualización:</strong> {{ producto.fecha_actualizacion }}</p>
+    <a href="{% url 'producto_edit' producto.pk %}" class="btn">Editar</a>
+    <a href="{% url 'producto_list' %}" class="btn">Volver a la lista</a>
+{% endblock %}
+
